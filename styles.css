@@ -1,0 +1,231 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.display-area {
+    margin-bottom: 30px;
+    position: relative;
+}
+
+#textDisplay {
+    width: 100%;
+    height: 120px;
+    padding: 15px;
+    font-size: 16px;
+    font-family: 'Courier New', monospace;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    background: #f8f9fa;
+    resize: none;
+    outline: none;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+#textDisplay:focus {
+    border-color: #667eea;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1), 0 0 10px rgba(102, 126, 234, 0.3);
+}
+
+.clear-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.clear-btn:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+}
+
+.keyboard {
+    background: #34495e;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    margin-bottom: 20px;
+}
+
+.keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.key {
+    background: linear-gradient(145deg, #ecf0f1, #bdc3c7);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2c3e50;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+    min-width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    text-align: center;
+}
+
+.key:hover {
+    background: linear-gradient(145deg, #ffffff, #ecf0f1);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+}
+
+.key:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(145deg, #bdc3c7, #95a5a6);
+}
+
+.key.active {
+    background: linear-gradient(145deg, #3498db, #2980b9);
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.function-key {
+    background: linear-gradient(145deg, #95a5a6, #7f8c8d);
+    color: white;
+    font-size: 12px;
+    min-width: 40px;
+}
+
+.wide-key {
+    min-width: 70px;
+}
+
+.extra-wide-key {
+    min-width: 90px;
+}
+
+.super-wide-key {
+    min-width: 120px;
+}
+
+.spacebar {
+    min-width: 300px;
+}
+
+.caps-lock.active {
+    background: linear-gradient(145deg, #e74c3c, #c0392b);
+    color: white;
+}
+
+.shift-key.active {
+    background: linear-gradient(145deg, #f39c12, #e67e22);
+    color: white;
+}
+
+.info {
+    text-align: center;
+    background: rgba(52, 73, 94, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.info p {
+    margin: 5px 0;
+    font-size: 16px;
+    color: #2c3e50;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .keyboard {
+        padding: 10px;
+    }
+    
+    .key {
+        min-width: 35px;
+        height: 35px;
+        font-size: 12px;
+        padding: 8px 6px;
+    }
+    
+    .wide-key {
+        min-width: 55px;
+    }
+    
+    .extra-wide-key {
+        min-width: 70px;
+    }
+    
+    .super-wide-key {
+        min-width: 90px;
+    }
+    
+    .spacebar {
+        min-width: 200px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+}
+
+/* Glowing effect for special keys */
+.key.shift-key.active,
+.key.caps-lock.active {
+    animation: glow 1s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.1), 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+    to {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.1), 0 0 20px rgba(255, 255, 255, 0.6);
+    }
+}
+
